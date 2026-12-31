@@ -13,13 +13,35 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2027-01-01T02:10:00+09:00",
+  "updatedAt": "2027-01-01T08:15:00+09:00",
   "today": "2027-01-01",
   "schedule": "매일 08:00 · 17:00 자동 갱신",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
 };
 
 window.RADAR_ITEMS = [
+  {
+    "id": "paju-shinsegae-outer-super-month-2027",
+    "cat": "신규·박람회·세일",
+    "region": "파주",
+    "status": "NEW",
+    "title": "파주 신세계 아울렛 '아우터 슈퍼 먼스' & 양 조각 33점·야간조명",
+    "summary": "2027.01.01~01.31 스포츠·아웃도어·프리미엄 아우터 대상 삼성카드 60만/100만원 결제 시 신세계상품권 2만/3만원 증정. 센트럴스퀘어 구하우스 미술관 협업 양 조각 33점 전시와 혹등고래·산타 야간조명(~1/31)도 함께 운영. 주차 무료(2층 애슐리퀸즈 36개월 미만 무료).",
+    "when": "2027.01.01 ~ 01.31",
+    "url": "https://www.shinsegaegroupnewsroom.com/shinsegae-simon-new-year-luxury-outlet-shopping/",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "gov-2027-jan1-child-allowance-live",
+    "cat": "정부·전국",
+    "region": "전국",
+    "status": "NEW",
+    "title": "오늘(1/1) 시행 확정: 아동수당 10세 미만·출산크레딧 15개월 (+ 아이맞이지원금 계류 주의)",
+    "summary": "2027-01-01부터 아동수당 만 10세 미만 확대(수도권 월 10만원), 국민연금 출산크레딧 둘째 15개월, 기준중위소득 6.70% 인상이 시행됨. 다만 아이맞이지원금·아동기본수당은 근거법(아동수당법 개정안)이 아직 국회 계류 중(임시국회 1/8 회기까지)이라 본회의 통과 여부 확인 필요.",
+    "when": "2027.01.01 시행 (개정안 1/8까지)",
+    "url": "https://www.ibabynews.com/news/articleView.html?idxno=159345",
+    "added": "2027-01-01"
+  },
   {
     "id": "gimpo-kidsthewave-space",
     "cat": "신규·박람회·세일",
