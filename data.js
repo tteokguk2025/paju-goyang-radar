@@ -109,17 +109,6 @@ window.RADAR_ITEMS = [
     "added": "2026-12-31"
   },
   {
-    "id": "kintex-koreaboardgames-2027",
-    "cat": "신규·박람회·세일",
-    "region": "고양",
-    "status": "마감임박",
-    "title": "고양(일산) · 코리아보드게임즈 패밀리 파크 (킨텍스)",
-    "summary": "킨텍스 제2전시장 10A홀(킨텍스 공식 일정 확인 완료). 36개월 미만 무료 조건·공식 요금은 예매처 재확인 권장.",
-    "when": "2027-01-15 ~ 01-24 (10:00~18:00)",
-    "url": "https://www.koreajanchi.com/2026/11/1-15.html",
-    "added": "2026-12-31"
-  },
-  {
     "id": "kintex-mypetfair-2027",
     "cat": "신규·박람회·세일",
     "region": "고양",
