@@ -239,7 +239,7 @@
   </footer>
 </div>
 
-<script src="data.js?v=20261231-1129"></script>
+<script src="data.js?v=20261231-1131"></script>
 <script>
 (function(){
   var META = window.RADAR_META || {};
@@ -247,6 +247,7 @@
 
   var ALL = '전체';
   var SAVED = '찜한 글';
+  var SNS = 'SNS 제보';
   var GOV_CAT = '정부·전국';
   var CAT_ORDER = ['파주·고양 육아', '일반 파주', '신규·박람회·세일', '파주·일산 핫플', '정부·전국'];
   var CAT_COLOR = {
@@ -319,11 +320,13 @@
     stampEl.hidden = false;
   }
 
+  function isSns(it){ return !!it.sns || String(it.summary || '').indexOf('SNS 제보') !== -1; }
   /* ---- 필터 칩(동네소식) ---- */
-  function chipNames(){ return [ALL].concat(catsForLocal()).concat([SAVED]); }
+  function chipNames(){ return [ALL].concat(catsForLocal()).concat([SNS, SAVED]); }
   function countOf(name){
     var pool = localAll();
     if (name === ALL) return pool.length;
+    if (name === SNS) return ITEMS.filter(isSns).length;
     if (name === SAVED) return ITEMS.filter(function(it){ return saved[it.id]; }).length;
     return pool.filter(function(it){ return it.cat === name; }).length;
   }
@@ -357,9 +360,10 @@
   }
   function visibleLocal(){
     var tokens = String(state.q || '').toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
-    var pool = state.cat === SAVED ? ITEMS : localAll();
+    var pool = (state.cat === SAVED || state.cat === SNS) ? ITEMS : localAll();
     return pool.filter(function(it){
       if (state.cat === SAVED){ if (!saved[it.id]) return false; }
+      else if (state.cat === SNS){ if (!isSns(it)) return false; }
       else if (state.cat !== ALL && it.cat !== state.cat) return false;
       return matchSearch(it, tokens);
     });
@@ -419,6 +423,9 @@
       if (state.q){
         emptyTitle.textContent = '‘' + state.q + '’에 맞는 동네소식이 없어요';
         emptySub.textContent = '검색어를 줄이거나 다른 카테고리를 골라 보세요.';
+      } else if (state.cat === SNS){
+        emptyTitle.textContent = '아직 SNS 제보가 없어요';
+        emptySub.textContent = '스레드·인스타 제보가 들어오면 여기에 모아 보여 줘요.';
       } else if (state.cat === SAVED){
         emptyTitle.textContent = '아직 찜한 소식이 없어요';
         emptySub.textContent = '카드의 찜 버튼을 누르면 여기에 모아 둬요.';
