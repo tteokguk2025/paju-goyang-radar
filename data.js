@@ -13,13 +13,57 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2026-12-31T11:57:00+09:00",
+  "updatedAt": "2026-12-31T17:05:00+09:00",
   "today": "2026-12-31",
-  "schedule": "매일 08:00 · 17:00 자동 갱신 예정",
+  "schedule": "매일 08:00 · 17:00 자동 갱신",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
 };
 
 window.RADAR_ITEMS = [
+  {
+    "id": "paju-walk-challenge-2027",
+    "cat": "일반 파주",
+    "region": "파주",
+    "status": "오픈예정",
+    "title": "파주시 · 2027 새해 걷기 도전 '경기지역화폐' 앱 통합",
+    "summary": "파주시 12/28 공식 보도자료. 2027년 새해부터 파주시 걷기 챌린지를 경기지역화폐 앱 하나로 간편하게 참여·적립 가능.",
+    "when": "2027년 1월 시행",
+    "url": "https://www.paju.go.kr/user/board/BD_board.view.do?bbsCd=1023&seq=20261228084606103",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "ilsan-onemount-prendino-sale",
+    "cat": "신규·박람회·세일",
+    "region": "고양",
+    "status": "NEW",
+    "title": "일산 원마운트 프렌디노 공룡 어린이키즈파크 20% 할인",
+    "summary": "일산서구 한류월드로 300, 원마운트 3층 체험형 공룡 키즈파크. 정상가 10,000원 → 온라인 할인가 8,000원~(20% 할인, 당일 사용 가능).",
+    "when": "판매·유효 ~2027-01-31",
+    "url": "https://tourvis.com/activity/product/PRD3016741117",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "gov-daycare-fee-2027",
+    "cat": "정부·정책",
+    "region": "전국",
+    "status": "NEW",
+    "title": "2027년 보육료 단가 6% 인상 확정 & 3세반 무상보육",
+    "summary": "교육부 12/30 「2027년도 보육사업안내」 확정: 0세반 619,000원·1세반 546,000원·2세반 452,000원(6%↑), 2027년 3월 신학기 3세반 무상보육(월 35만원). 참고로 아동수당법 개정안은 12/31 현재 본회의 표결 전.",
+    "when": "2027년 확정 (3세반 3월~)",
+    "url": "https://dangdanginfo.tistory.com/33",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-dad-leave-bonus",
+    "cat": "정부·정책",
+    "region": "파주",
+    "status": "",
+    "title": "파주시 · 아빠 육아휴직 장려금 (최대 90만원)",
+    "summary": "파주 1년 이상 거주·2026.1.1 이후 육아휴직 남성 대상 월 30만원×최대 3개월(90만원) 현금 지급. 6+6 특례기간 제외, 정부24 온라인 신청.",
+    "when": "매월 15일까지 접수",
+    "url": "https://www.pajuilbo.com/news_view.jsp?ncd=37872",
+    "added": "2026-12-31"
+  },
   {
     "id": "moef-2027-changes",
     "cat": "정부·전국",
