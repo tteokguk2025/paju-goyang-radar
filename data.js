@@ -13,7 +13,7 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2026-12-31T11:29:00+09:00",
+  "updatedAt": "2026-12-31T11:57:00+09:00",
   "today": "2026-12-31",
   "schedule": "매일 08:00 · 17:00 자동 갱신 예정",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
@@ -51,6 +51,66 @@ window.RADAR_ITEMS = [
     "summary": "2026년 9세 미만에서 2027년 10세 미만으로 확대(2030년 13세 미만까지 매년 +1세). 파주·고양(수도권) 월 10만원. 지급 시작 시점은 공식 공지 확인 필요.",
     "when": "2027년 시행 예정",
     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961693",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-unjeong-spa-2026",
+    "cat": "파주·일산 핫플",
+    "region": "파주",
+    "status": "NEW",
+    "sns": true,
+    "title": "파주(운정) · 운정스파 24시 대형 찜질방 오픈",
+    "summary": "해오름마을(해올1길 28), 3층 중앙 홀 어린이 놀이방 보유. 주간 대인 12,000원·소인(12개월~7세) 7,000원, 야간 13,000원·8,000원. [SNS 제보 · 원문 확인 권장]",
+    "when": "2026-12-22 오픈",
+    "url": "https://cafe.daangn.com/paju-geumchon-u/posts/%EC%A0%95%EB%B3%B4-12%EC%9B%94-22%EC%9D%BC-%EC%98%A4%ED%94%88-%ED%95%B4%EC%98%A4%EB%A6%84%EB%A7%88%EC%9D%84-%EC%9A%B4%EC%A0%95-%EC%8A%A4%ED%8C%8C-24%EC%8B%9C-%EB%8C%80%ED%98%95-%EC%B0%9C%EC%A7%88%EB%B0%A9-%EC%A0%95%EB%A6%AC-A3omq73A",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-chorigol-sled-2026",
+    "cat": "신규·박람회·세일",
+    "region": "파주",
+    "status": "NEW",
+    "sns": true,
+    "title": "파주(법원읍) · 눈 내리는 초리골 눈썰매장 개장",
+    "summary": "초리골길 284-16, 10:00~17:00. 현장 중학생 이상 15,000원·12개월~초등 12,000원(온라인 예매 11,900·10,500원). 날씨별 휴장·영아 탑승 가능 여부 문의 권장. [SNS 제보 · 원문 확인 권장]",
+    "when": "2026-12-18 ~ 2027-02-14",
+    "url": "https://www.wherewego.co.kr/%EC%84%9C%EC%9A%B8-%EA%B7%BC%EA%B5%90-%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5/",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-mounfully-cafe-2026",
+    "cat": "파주·일산 핫플",
+    "region": "파주",
+    "status": "",
+    "sns": true,
+    "title": "파주(서패동) · 마운풀리 대형 카페 (유모차·아기 편의)",
+    "summary": "유아의자·기저귀 교환대·엘리베이터·4층 루프탑 정원·전용 주차장 갖춘 로스터리 베이커리 대형 카페(10:00~21:00). [SNS 제보 · 원문 확인 권장]",
+    "when": "상시 (10:00~21:00)",
+    "url": "https://www.youtube.com/watch?v=cQhqFguV_Zw",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-strawberry-farms-2026",
+    "cat": "파주·일산 핫플",
+    "region": "파주",
+    "status": "",
+    "sns": true,
+    "title": "파주 · 딸기 체험 농장 3곳 (월롱딸기·파주딸기드림팜·솜솜딸기)",
+    "summary": "월롱딸기(월롱면)는 36개월 이내 영유아 무료입장(딸기팩 별도). 2026~27 시즌 예약 오픈일은 각 농장 인스타·네이버 예약 확인 권장. [SNS 제보 · 원문 확인 권장]",
+    "when": "시즌 운영일 확인 필요",
+    "url": "https://www.kkday.com/ko/product/115912",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "goyang-daini-strawberry-2026",
+    "cat": "파주·일산 핫플",
+    "region": "고양",
+    "status": "",
+    "sns": true,
+    "title": "고양(일산서구 구산동) · 다인이네 딸기체험농장 (실내)",
+    "summary": "별도 체험비 없이 수확 무게로 계산하는 실내 하우스 예약제 농장. 이번 시즌 운영·가격 공지 확인 권장. [SNS 제보 · 원문 확인 권장]",
+    "when": "시즌 운영일 확인 필요",
+    "url": "https://www.mygoyang.com/news/articleView.html?idxno=71699",
     "added": "2026-12-31"
   },
   {
