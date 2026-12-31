@@ -13,7 +13,7 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2026-12-31T10:30:00+09:00",
+  "updatedAt": "2026-12-31T11:18:00+09:00",
   "today": "2026-12-31",
   "schedule": "매일 08:00 · 17:00 자동 갱신 예정",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
@@ -45,12 +45,45 @@ window.RADAR_ITEMS = [
   {
     "id": "gyeonggi-ikiwoom-2027",
     "cat": "파주·고양 육아",
-    "region": "경기",
+    "region": "파주",
     "status": "오픈예정",
-    "title": "2027 경기 아이키움지원금 월 20만원 (2월 돌봄분 사전접수 예정)",
-    "summary": "생후 24~47개월·양육공백·중위소득 150% 이하 가정 대상. 매월 전월 1~15일 접수(2월분: 2023.3~2025.2생). 1월분 마감, 파주시 확정 지침 추후 확인 필요.",
-    "when": "2027-01-01~15 예상",
-    "url": "https://www.ikx.kr/bbs/board.php?bo_table=government&wr_id=1146",
+    "title": "파주 · 2027 경기 아이키움지원금 2월 돌봄분 신청 오픈 임박",
+    "summary": "24~47개월·양육공백 가정, 월 30시간 이상 돌봄 시 1명 월 20만원·2명 30만원·3명 40만원. 2027.1.1 10:00 ~ 1.15 18:00 경기민원24 신청.",
+    "when": "2027-01-01 10:00 ~ 01-15 18:00",
+    "url": "https://m.paju.go.kr/user/www_02_01_09_01/board/BD_board.view.do?seq=20261201095629441&bbsCd=2001&q_ctgCd=1002",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "paju-fluoride-2027-02",
+    "cat": "파주·고양 육아",
+    "region": "파주",
+    "status": "오픈예정",
+    "title": "파주 · 어린이 무료 불소도포 2월분 예약 (운정보건소 포함)",
+    "summary": "5~12세 어린이 무료 불소도포. 운정보건소 이용 가능, 2월분은 1월 15일 오전 10시 선착순 예약 오픈.",
+    "when": "2027-01-15 10:00 오픈",
+    "url": "https://clinic.paju.go.kr/user/board/BD_board.view.do?seq=20261211143600839&bbsCd=2001&q_ctgCd=1014",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "kintex-koreaboardgames-2027",
+    "cat": "신규·박람회·세일",
+    "region": "고양",
+    "status": "마감임박",
+    "title": "고양(일산) · 코리아보드게임즈 패밀리 파크 (킨텍스)",
+    "summary": "킨텍스 제2전시장 10A홀. 36개월 미만 무료(증빙 지참), 1월 3일까지 예매 할인 진행. 공식 요금은 예매처 재확인 권장.",
+    "when": "2027-01-15 ~ 01-24 (10:00~18:00)",
+    "url": "https://www.koreajanchi.com/2026/11/1-15.html",
+    "added": "2026-12-31"
+  },
+  {
+    "id": "kintex-mypetfair-2027",
+    "cat": "신규·박람회·세일",
+    "region": "고양",
+    "status": "NEW",
+    "title": "고양(일산) · 마이펫페어 일산 무료 사전등록 오픈",
+    "summary": "킨텍스 개최. 홈페이지 무료 사전등록 시 무료 입장 가능(반려견 동반 나들이·콘텐츠 소재). [SNS 제보 · 원문 확인 권장]",
+    "when": "2027-01-15 ~ 01-17",
+    "url": "https://www.facebook.com/mypetfair/posts/pfbid024B2YrmVwHvbeVSc8SRmEPMzwUY5cSFVA2JpDhqLQ1AuUJCwE76krNG5TL1h9Ac3dl",
     "added": "2026-12-31"
   },
   {
