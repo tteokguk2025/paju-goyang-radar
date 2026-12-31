@@ -239,7 +239,7 @@
   </footer>
 </div>
 
-<script src="data.js?v=20261231-1123"></script>
+<script src="data.js?v=20261231-1129"></script>
 <script>
 (function(){
   var META = window.RADAR_META || {};
@@ -287,13 +287,15 @@
 
   var state = { cat: ALL, q: '' };
 
-  function localAll(){ return ITEMS.filter(function(it){ return it.cat !== GOV_CAT; }); }
-  function govAll(){ return ITEMS.filter(function(it){ return it.cat === GOV_CAT; }); }
+  var GOV_CATS = ['정부·전국', '정부·정책'];
+  function isGov(it){ return GOV_CATS.indexOf(it.cat) !== -1; }
+  function localAll(){ return ITEMS.filter(function(it){ return !isGov(it); }); }
+  function govAll(){ return ITEMS.filter(isGov); }
 
   function catsForLocal(){
     var pool = localAll();
     var out = [];
-    CAT_ORDER.forEach(function(c){ if (c !== GOV_CAT && pool.some(function(it){ return it.cat === c; })) out.push(c); });
+    CAT_ORDER.forEach(function(c){ if (GOV_CATS.indexOf(c) === -1 && pool.some(function(it){ return it.cat === c; })) out.push(c); });
     pool.forEach(function(it){ if (it.cat && out.indexOf(it.cat) === -1) out.push(it.cat); });
     return out;
   }

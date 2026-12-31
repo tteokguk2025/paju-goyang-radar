@@ -13,7 +13,7 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2026-12-31T11:23:00+09:00",
+  "updatedAt": "2026-12-31T11:29:00+09:00",
   "today": "2026-12-31",
   "schedule": "매일 08:00 · 17:00 자동 갱신 예정",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
@@ -55,7 +55,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "gyeonggi-2027-childcare-changes",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "경기",
     "status": "NEW",
     "title": "2027년 달라지는 경기도 육아정책 (언제나 어린이집·다자녀카드)",
@@ -66,7 +66,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "paju-maternal-2027-notice",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "파주",
     "status": "",
     "title": "파주 · 모자보건 사업 유의사항 (경기도 산후조리비 종료)",
@@ -77,7 +77,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "paju-pertussis-2027",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "파주",
     "status": "NEW",
     "title": "파주시 2027년 출산가정 백일해 예방접종 위탁의료기관 선정 결과",
@@ -88,7 +88,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "gyeonggi-ikiwoom-2027",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "파주",
     "status": "오픈예정",
     "title": "파주 · 2027 경기 아이키움지원금 2월 돌봄분 신청 오픈 임박",
@@ -99,7 +99,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "paju-fluoride-2027-02",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "파주",
     "status": "오픈예정",
     "title": "파주 · 어린이 무료 불소도포 2월분 예약 (운정보건소 포함)",
@@ -121,7 +121,7 @@ window.RADAR_ITEMS = [
   },
   {
     "id": "paju-budget-2027",
-    "cat": "파주·고양 육아",
+    "cat": "정부·정책",
     "region": "파주",
     "status": "",
     "title": "파주시 2027년도 본예산 확정 (돌봄·보육 예산)",
