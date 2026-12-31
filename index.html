@@ -118,21 +118,12 @@
   .btn:active{transform:scale(.98); opacity:.9}
   .btn.reset{background:var(--fill); color:var(--text); width:auto; min-height:44px; padding:0 20px; display:inline-flex}
 
-  /* ---------- 상단 2탭(동네소식 / 정부·정책) ---------- */
-  .tabs{
-    display:grid; grid-template-columns:1fr 1fr; gap:4px;
-    background:var(--card); border-radius:14px; padding:4px; margin-bottom:10px;
-  }
-  .tab{
-    appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; gap:5px;
-    min-height:44px; border-radius:10px; background:transparent;
-    color:var(--quiet); font-size:14px; font-weight:700; transition:transform 120ms ease-out;
-  }
-  .tab:active{transform:scale(.98)}
-  .tab .n{font-size:12px; font-weight:600; opacity:.75}
-  .tab[aria-selected="true"]{background:var(--key); color:var(--on-key)}
-  .tab[aria-selected="true"] .n{opacity:.8}
+  /* ---------- 섹션 제목(동네소식 / 정부·정책 한 페이지 구성) ---------- */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:16px 2px 8px}
+  .sec-head:first-of-type{margin-top:4px}
+  .sec-title{margin:0; font-size:17px; font-weight:800; letter-spacing:-.015em; color:var(--text)}
+  .sec-count{font-size:12.5px; font-weight:600; color:var(--quiet)}
+  .sec-gov{margin-top:26px; padding-top:4px}
 
   /* ---------- 카테고리 필터 칩 ---------- */
   .chips{
@@ -218,12 +209,12 @@
     </div>
   </section>
 
-  <div class="tabs" id="tabs" role="tablist" aria-label="소식 구분">
-    <button type="button" class="tab" role="tab" data-tab="local" aria-selected="true">동네소식 <span class="n" id="tabLocalN">0</span></button>
-    <button type="button" class="tab" role="tab" data-tab="gov" aria-selected="false">정부·정책 <span class="n" id="tabGovN">0</span></button>
+  <div class="sec-head" id="localHead">
+    <h2 class="sec-title">동네소식</h2>
+    <span class="sec-count" id="localCount">0건</span>
   </div>
 
-  <nav class="chips" id="chips" role="group" aria-label="카테고리 필터"></nav>
+  <nav class="chips" id="chips" role="group" aria-label="동네소식 카테고리 필터"></nav>
 
   <p class="result-note" id="resultNote" hidden></p>
 
@@ -234,6 +225,14 @@
     <p class="empty-sub" id="emptySub"></p>
     <button type="button" class="btn reset" id="emptyReset">전체 소식 보기</button>
   </div>
+
+  <section class="sec-gov" id="govSection" aria-labelledby="govTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="govTitle">정부·정책</h2>
+      <span class="sec-count" id="govCount">0건</span>
+    </div>
+    <div class="list" id="govList"></div>
+  </section>
 
   <footer class="foot">
     <p class="foot-note" id="footNote">매일 오전·오후 업데이트 · 일정·금액은 원문에서 꼭 확인해 주세요 · @tteokguk2025</p>
@@ -286,25 +285,22 @@
     it._hay = norm([it.title, it.summary, it.cat, it.region, it.status, it.when].join(' '));
   });
 
-  var state = { tab: 'local', cat: ALL, q: '' };
+  var state = { cat: ALL, q: '' };
 
-  function tabItems(tab){
-    return ITEMS.filter(function(it){
-      return tab === 'gov' ? it.cat === GOV_CAT : it.cat !== GOV_CAT;
-    });
-  }
+  function localAll(){ return ITEMS.filter(function(it){ return it.cat !== GOV_CAT; }); }
+  function govAll(){ return ITEMS.filter(function(it){ return it.cat === GOV_CAT; }); }
 
-  /* ---- 카테고리 목록(현재 탭 기준) ---- */
-  function catsForTab(tab){
-    var pool = tabItems(tab);
+  function catsForLocal(){
+    var pool = localAll();
     var out = [];
-    CAT_ORDER.forEach(function(c){ if (pool.some(function(it){ return it.cat === c; })) out.push(c); });
+    CAT_ORDER.forEach(function(c){ if (c !== GOV_CAT && pool.some(function(it){ return it.cat === c; })) out.push(c); });
     pool.forEach(function(it){ if (it.cat && out.indexOf(it.cat) === -1) out.push(it.cat); });
     return out;
   }
 
-  var tabsEl = $('tabs');
-  var chipsEl = $('chips'), listEl = $('list'), qEl = $('q'), qClear = $('qClear');
+  var chipsEl = $('chips'), listEl = $('list'), govListEl = $('govList'), govSection = $('govSection');
+  var localCountEl = $('localCount'), govCountEl = $('govCount');
+  var qEl = $('q'), qClear = $('qClear');
   var emptyEl = $('empty'), emptyTitle = $('emptyTitle'), emptySub = $('emptySub'), emptyReset = $('emptyReset');
   var resultNote = $('resultNote');
 
@@ -321,23 +317,13 @@
     stampEl.hidden = false;
   }
 
-  /* ---- 필터 칩 ---- */
-  function chipNames(){
-    if (state.tab === 'gov') return [ALL, SAVED];
-    return [ALL].concat(catsForTab('local')).concat([SAVED]);
-  }
+  /* ---- 필터 칩(동네소식) ---- */
+  function chipNames(){ return [ALL].concat(catsForLocal()).concat([SAVED]); }
   function countOf(name){
-    var pool = tabItems(state.tab);
+    var pool = localAll();
     if (name === ALL) return pool.length;
-    if (name === SAVED) return pool.filter(function(it){ return saved[it.id]; }).length;
+    if (name === SAVED) return ITEMS.filter(function(it){ return saved[it.id]; }).length;
     return pool.filter(function(it){ return it.cat === name; }).length;
-  }
-  function buildTabs(){
-    $('tabLocalN').textContent = tabItems('local').length;
-    $('tabGovN').textContent = tabItems('gov').length;
-    Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function(b){
-      b.setAttribute('aria-selected', b.getAttribute('data-tab') === state.tab ? 'true' : 'false');
-    });
   }
   function buildChips(){
     chipsEl.innerHTML = chipNames().map(function(name){
@@ -361,16 +347,24 @@
     if (s === '마감임박') return 'amber';
     return 'soft';
   }
-  function visibleItems(){
+  function matchSearch(it, tokens){
+    for (var i = 0; i < tokens.length; i++){
+      if (it._hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+  function visibleLocal(){
     var tokens = String(state.q || '').toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
-    return tabItems(state.tab).filter(function(it){
+    var pool = state.cat === SAVED ? ITEMS : localAll();
+    return pool.filter(function(it){
       if (state.cat === SAVED){ if (!saved[it.id]) return false; }
       else if (state.cat !== ALL && it.cat !== state.cat) return false;
-      for (var i = 0; i < tokens.length; i++){
-        if (it._hay.indexOf(tokens[i]) === -1) return false;
-      }
-      return true;
+      return matchSearch(it, tokens);
     });
+  }
+  function visibleGov(){
+    var tokens = String(state.q || '').toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
+    return govAll().filter(function(it){ return matchSearch(it, tokens); });
   }
   function cardHTML(it){
     var isSaved = !!saved[it.id];
@@ -397,8 +391,13 @@
     $('statSaved').textContent = savedCount;
   }
   function render(){
-    var items = visibleItems();
+    var items = visibleLocal();
+    var gItems = visibleGov();
     listEl.innerHTML = items.map(cardHTML).join('');
+    govListEl.innerHTML = gItems.map(cardHTML).join('');
+    localCountEl.textContent = items.length + '건';
+    govCountEl.textContent = gItems.length + '건';
+    govSection.hidden = (state.cat === SAVED) || (gItems.length === 0 && !!state.q);
     updateChips();
     updateStats();
 
@@ -416,7 +415,7 @@
     if (items.length === 0){
       emptyEl.hidden = false;
       if (state.q){
-        emptyTitle.textContent = '‘' + state.q + '’에 맞는 소식이 없어요';
+        emptyTitle.textContent = '‘' + state.q + '’에 맞는 동네소식이 없어요';
         emptySub.textContent = '검색어를 줄이거나 다른 카테고리를 골라 보세요.';
       } else if (state.cat === SAVED){
         emptyTitle.textContent = '아직 찜한 소식이 없어요';
@@ -431,19 +430,25 @@
     }
   }
 
-  /* ---- 이벤트 ---- */
-  tabsEl.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.tab') : null;
+  function handleSaveClick(e){
+    var b = e.target.closest ? e.target.closest('button[data-save]') : null;
     if (!b) return;
-    var next = b.getAttribute('data-tab');
-    if (next === state.tab) return;
-    state.tab = next;
-    state.cat = ALL;
-    buildTabs();
-    buildChips();
-    render();
-  });
+    var id = b.getAttribute('data-save');
+    var on = !saved[id];
+    saved[id] = on;
+    writeFlag('pgr_save_' + id, on);
+    if (state.cat === SAVED){
+      render();
+      return;
+    }
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var t = b.querySelector('.save-txt');
+    if (t) t.textContent = on ? '찜됨' : '찜';
+    updateChips();
+    updateStats();
+  }
 
+  /* ---- 이벤트 ---- */
   chipsEl.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.chip') : null;
     if (!b) return;
@@ -464,23 +469,8 @@
     try { qEl.focus(); } catch (e){}
   });
 
-  listEl.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('button[data-save]') : null;
-    if (!b) return;
-    var id = b.getAttribute('data-save');
-    var on = !saved[id];
-    saved[id] = on;
-    writeFlag('pgr_save_' + id, on);
-    if (state.cat === SAVED){
-      render();
-      return;
-    }
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var t = b.querySelector('.save-txt');
-    if (t) t.textContent = on ? '찜됨' : '찜';
-    updateChips();
-    updateStats();
-  });
+  listEl.addEventListener('click', handleSaveClick);
+  govListEl.addEventListener('click', handleSaveClick);
 
   emptyReset.addEventListener('click', function(){
     state.cat = ALL;
@@ -490,7 +480,6 @@
     render();
   });
 
-  buildTabs();
   buildChips();
   render();
 })();
