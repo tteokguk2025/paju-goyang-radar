@@ -13,13 +13,46 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2027-01-01T17:15:00+09:00",
-  "today": "2027-01-01",
+  "updatedAt": "2027-01-02T08:05:00+09:00",
+  "today": "2027-01-02",
   "schedule": "매일 08:00 · 17:00 자동 갱신",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
 };
 
 window.RADAR_ITEMS = [
+  {
+    "id": "gov-2027-jan21-auto-child-benefits",
+    "cat": "정부·전국",
+    "region": "전국",
+    "status": "NEW",
+    "title": "아동수당·부모급여·첫만남이용권 신청 절차 폐지 (1/21 시행)",
+    "summary": "2027년 1월 21일 이후 출생아부터는 별도 신청서를 내지 않아도 지자체가 계좌 확인 등을 거쳐 지급 절차를 시작하고, 아동수당은 출생한 달부터 지급됩니다. 1월 20일 이전 출생아는 기존처럼 출생일 포함 60일 안에 복지로·주민센터로 직접 신청해야 합니다(첫만남이용권 미신청 2년 이내 아동 경과조치 적용, 세부 시행령 공포 여부 확인 필요).",
+    "when": "2027.01.21 시행 (1/20 이전 출생아는 60일 내 신청)",
+    "url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=291247",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "goyang-hyundai-kintex-cashmere-house-popup",
+    "cat": "신규·박람회·세일",
+    "region": "고양",
+    "status": "NEW",
+    "title": "현대백화점 킨텍스점 캐시미어 하우스 팝업스토어",
+    "summary": "고양 일산서구 현대백화점 킨텍스점 2층 에스컬레이터 하행선 앞 행사장에서 예약 없이 방문 가능한 캐시미어 풀오버·카디건 팝업스토어가 운영 중입니다.",
+    "when": "2026.12.31 ~ 2027.01.21",
+    "url": "https://newsroom.stockplus.com/news/16730620",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "gimpo-2027-birth-support",
+    "cat": "정부·전국",
+    "region": "김포",
+    "status": "NEW",
+    "title": "김포시 2027 출산·양육 지원 확대 (첫째아 50만원·산후조리비 신설)",
+    "summary": "인접 김포시는 2027년 1월 1일 이후 출생아부터 첫째아 출산축하금 50만원(둘째 이상 100만원)과 시 자체 산후조리비 50만원(김포페이)을 신설하고, 추적검사 요망 영유아까지 발달 정밀검사비 최대 20만원을 지원합니다(김포시 180일 이상 거주 요건).",
+    "when": "2027.01.01 출생아부터 적용",
+    "url": "https://gimpo.go.kr/news/selectBbsNttView.do?bbsNo=466&key=9377&nttNo=1041467&pageIndex=1&pageUnit=10&searchCnd=all",
+    "added": "2027-01-02"
+  },
   {
     "id": "paju-night-pediatric-2027",
     "cat": "파주·고양 육아",
