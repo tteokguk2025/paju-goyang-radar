@@ -13,13 +13,46 @@
  */
 window.RADAR_META = {
   "title": "파주·고양·핫플 레이더",
-  "updatedAt": "2027-01-01T08:15:00+09:00",
+  "updatedAt": "2027-01-01T17:15:00+09:00",
   "today": "2027-01-01",
   "schedule": "매일 08:00 · 17:00 자동 갱신",
   "scope": "파주·고양·일산 근방 핫플·육아·정책 소식"
 };
 
 window.RADAR_ITEMS = [
+  {
+    "id": "paju-night-pediatric-2027",
+    "cat": "파주·고양 육아",
+    "region": "파주",
+    "status": "NEW",
+    "title": "2027 파주시 공공심야어린이병원 지정: 맘소아청소년과 의원(문산)",
+    "summary": "파주보건소(12/31) 공식 공고로 2027년 1월 1일~12월 31일 공공심야어린이병원에 문산읍 방촌로 1729 '맘소아청소년과 의원' 지정. 평일 야간 및 토·일·공휴일 소아 경증 외래진료 가능. 문의 파주보건소 의약관리팀 031-940-5571.",
+    "when": "2027.01.01 ~ 12.31",
+    "url": "https://clinic.paju.go.kr/user/board/BD_board.view.do?bbsCd=2001&q_ctgCd=1014&seq=20261231100852717",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "gov-2027-july-retroactive-child",
+    "cat": "정부·전국",
+    "region": "전국",
+    "status": "NEW",
+    "title": "복지부 장관 신년사: 아이맞이지원금·아동기본수당 7월 시행·1월생 소급 예고",
+    "summary": "정은경 보건복지부 장관이 12/31 신년사에서 2027년 7월부터 아동기본수당과 아이맞이지원금을 본격 시행하고 1월 이후 출생아까지 소급 지원하겠다고 밝힘. 근거법안(아동수당법 개정안) 국회 본회의 통과 여부 후속 확인 필요.",
+    "when": "2027.07 시행 예고 (1월생 소급)",
+    "url": "https://www.ibabynews.com/news/articleView.html?idxno=159333",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "paju-beoltoon-unjeong-open",
+    "cat": "파주·일산 핫플",
+    "region": "파주",
+    "status": "NEW",
+    "title": "벌툰 파리지앵 파주운정역점 신규 오픈 [SNS 제보]",
+    "summary": "공식 스레드 계정(12/15) 기준 파주시 와석순환로515번길 91 프라임타워 3층(운정역 1번 출구 530m) 오픈. 주차 3시간 무료 지원, 영수증 리뷰 시 구슬아이스크림·소떡소떡 증정 안내(이벤트 유지 여부 방문 전 확인 권장).",
+    "when": "상시 운영 (오픈 공지 12/15)",
+    "url": "https://www.threads.com/@beoltoon_official",
+    "added": "2027-01-01"
+  },
   {
     "id": "paju-shinsegae-outer-super-month-2027",
     "cat": "신규·박람회·세일",
